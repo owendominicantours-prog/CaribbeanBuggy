@@ -39,6 +39,7 @@ export function CbHeader({ locale, esHref, enHref, bookingHref }: { locale: Loca
           <a href={`${base}/#${a.prices}`}>{en ? 'Prices' : 'Precios'}</a>
           <a href={`${base}/#${a.route}`}>{en ? 'The day' : 'Cómo es el día'}</a>
           <a href={`${base}/#${a.pickup}`}>{en ? 'Pickup' : 'Recogida'}</a>
+          <a href={en?'/en/saona-island-from-punta-cana':'/isla-saona-desde-punta-cana'}>Isla Saona</a>
           <a href={guidesPath(locale)}>{en ? 'Guides' : 'Guías'}</a>
           <a href={questionsPath(locale)}>{en ? 'Questions' : 'Preguntas'}</a>
         </nav>

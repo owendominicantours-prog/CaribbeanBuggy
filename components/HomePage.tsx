@@ -307,6 +307,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <section className="cb-section cb-section-sand"><div className="cb-wrap"><p className="cb-kicker">{isEn?'MORE EXPERIENCES':'MÁS EXPERIENCIAS'}</p><h2>{isEn?'A day on Saona Island':'Un día en Isla Saona'}</h2><p>{isEn?'Catamaran, speedboat, natural pool and Dominican lunch. From Punta Cana, US$59 per adult.':'Catamarán, lancha rápida, piscina natural y almuerzo dominicano. Desde Punta Cana, US$59 por adulto.'}</p><a className="cb-cta" href={isEn?'/en/saona-island-from-punta-cana':'/isla-saona-desde-punta-cana'}>{isEn?'Explore and book Saona':'Ver y reservar Saona'} →</a></div></section>
       <CbFooter locale={locale} />
       <StickyBook locale={locale} href={`#${a.prices}`} price={isEn ? 'US$30 / person' : 'US$30 / persona'} />
     </main>

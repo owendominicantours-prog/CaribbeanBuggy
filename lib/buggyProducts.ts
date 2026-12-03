@@ -283,3 +283,11 @@ export function bookingFleetProducts(product: BuggyProduct) {
 export function createBookingReference() {
   return `CB-${Date.now().toString(36).slice(-6).toUpperCase()}`;
 }
+
+export const saonaProduct: BuggyProduct = {
+ id:'isla-saona-punta-cana', title:'Isla Saona desde Punta Cana', seoTitle:'Isla Saona desde Punta Cana | Caribbean Buggy', seoDescription:'Catamarán, lancha rápida, piscina natural y almuerzo dominicano. Reserva Isla Saona desde Punta Cana con Caribbean Buggy.', destination:'Punta Cana', routeLabel:'Punta Cana · Bayahíbe · Isla Saona', durationLabel:'10–11 horas', subtitle:'Excursión compartida', hook:'Un día en el Caribe', description:'Catamarán, lancha rápida, piscina natural y almuerzo dominicano.', longDescription:'Recogida coordinada en hotel, transporte a Bayahíbe y navegación a Isla Saona. La ruta combina catamarán y lancha rápida, piscina natural y tiempo de playa.', regular:59,promo:59,capacityLabel:'Precio por adulto',capacityNumber:20,note:'US$59 por adulto · US$45 por niño',image:'/saona/saona.jpg',popular:false
+};
+export function priceSaona(adults: number, children: number) {
+ if(!Number.isInteger(adults)||adults<1||!Number.isInteger(children)||children<0||adults+children>20)throw Error('Invalid travelers');
+ return {passengers:adults+children,vehicles:0,baseTotal:adults*59+children*45,zoneFee:0,photosFee:0,privatePickupFee:0,total:adults*59+children*45,fleetSummary:`Isla Saona · ${adults} adulto(s) · ${children} niño(s)`};
+}

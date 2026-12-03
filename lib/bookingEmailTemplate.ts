@@ -17,13 +17,13 @@ export function renderBookingEmail(input: {booking: BookingEmailPayload; pricing
   const intro = admin ? 'Pago recibido. La reserva está confirmada; coordinar la recogida con el cliente un día antes del tour.' : t(`Hola ${b.name}, recibimos tu pago. Este es tu e-ticket de Caribbean Buggy. Guárdalo para el día de tu aventura.`, `Hi ${b.name}, we received your payment. This is your Caribbean Buggy e-ticket. Save it for your adventure.`);
   const rows: [string, string | number][] = [
     [t('Referencia','Booking reference'), reference],
-    [t('Experiencia','Experience'), /bayahibe/.test(product.id) ? t('Aventura en buggy en Bayahibe / La Romana','Bayahibe / La Romana buggy adventure') : t('Tour en buggy: cenote y Playa Macao','Buggy tour: cenote & Macao Beach')],
+    [t('Experiencia','Experience'), product.id==='isla-saona-punta-cana' ? t('Isla Saona desde Punta Cana','Saona Island from Punta Cana') : /bayahibe/.test(product.id) ? t('Aventura en buggy en Bayahibe / La Romana','Bayahibe / La Romana buggy adventure') : t('Tour en buggy: cenote y Playa Macao','Buggy tour: cenote & Macao Beach')],
     [t('Fecha del tour','Tour date'),date], [t('Turno elegido','Selected session'),turn],
     [t('Hotel / alojamiento','Hotel / accommodation'), b.hotel || t('No indicado','Not provided')],
     [t('Zona de recogida','Pickup area'), b.pickupZone],
     ...(b.googlePickupMapsUrl?[[t('Ubicación Google Maps','Google Maps location'),b.googlePickupMapsUrl] as [string,string]]:[]),
-    [t('Viajeros','Travelers'),p.passengers], [t('Vehículos reservados','Vehicles booked'), p.vehicles],
-    [t('Distribución de buggies','Your buggy selection'),fleet],
+    [t('Viajeros','Travelers'),p.passengers], ...(product.id==='isla-saona-punta-cana'?[]:[[t('Vehículos reservados','Vehicles booked'), p.vehicles] as [string,string|number]]),
+    [product.id==='isla-saona-punta-cana'?t('Viajeros de Saona','Saona travelers'):t('Distribución de buggies','Your buggy selection'),fleet],
     [t('Idioma solicitado para el tour','Requested tour language'),b.language],
     [t('Tour','Tour subtotal'),money(p.baseTotal)],
   ];

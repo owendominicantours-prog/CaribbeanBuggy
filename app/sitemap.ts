@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const homeImages = puntaCanaPhotos.slice(0, 10).map((p) => img(p.src));
 
   const entries: MetadataRoute.Sitemap = [
+ ...['/isla-saona-desde-punta-cana','/en/saona-island-from-punta-cana'].map(path=>({url:siteUrl+path,lastModified:new Date('2026-12-03T00:00:00Z'),alternates:{languages:{es:siteUrl+'/isla-saona-desde-punta-cana',en:siteUrl+'/en/saona-island-from-punta-cana'}},images:[siteUrl+'/saona/saona.jpg']})),
     {
       url: siteUrl,
       lastModified: redesigned,
